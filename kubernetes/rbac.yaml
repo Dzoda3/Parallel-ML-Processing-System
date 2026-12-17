@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: autoskejler-sa
+  namespace: default
+
+---
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: autoskejler-uloga
+  namespace: default
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+  - apiGroups: ["apps"]
+    resources: ["statefulsets", "statefulsets/scale"]
+    verbs: ["get", "patch", "update"]
+
+---
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: autoskejler-uloga-vezivanje
+  namespace: default
+subjects:
+  - kind: ServiceAccount
+    name: autoskejler-sa
+    namespace: default
+roleRef:
+  kind: Role
+  name: autoskejler-uloga
+  apiGroup: rbac.authorization.k8s.io

@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: autoskejler
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: autoskejler
+  template:
+    metadata:
+      labels:
+        app: autoskejler
+    spec:
+      serviceAccountName: autoskejler-sa
+      containers:
+      - name: autoskejler
+        image: autoskejler:latest
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: PROMETHEUS_URL
+          value: "http://prometheus-server.default.svc.cluster.local:80/api/v1/query" # kubectl get svc -A | grep prometheus
+        - name: MIN_REPLIKA
+          value: "1"
+        - name: MAX_REPLIKA
+          value: "4"
+        - name: INTERVAL
+          value: "30"
+        - name: DONJI_PRAG
+          value: "300"
+        - name: GORNJI_PRAG
+          value: "350"
+        - name: PAUZA_SKALIRANJE_GORE
+          value: "90"
+        - name: PAUZA_SKALIRANJE_DOLE
+          value: "240"
+        - name: CPU_VISOK_PRAG
+          value: "0.85"
+        - name: CPU_NIZAK_PRAG
+          value: "0.45"
+        - name: RAM_VISOK_PRAG
+          value: "0.85"
+        - name: RAM_NIZAK_PRAG
+          value: "0.45"
+        - name: VELICINA_PROZORA
+          value: "5"
+        - name: POTREBNE_NISKE_SERIJE
+          value: "3"
+        - name: APP_LABEL
+          value: "trening"
+        - name: WARMUP
+          value: "90"
+        - name: "POCETNO_CEKANJE"
+          value: "90"

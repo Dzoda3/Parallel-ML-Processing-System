@@ -1,0 +1,8 @@
+PROMETHEUS:
+- kubectl port-forward svc/prometheus-server 9090:80
+- node_network_speed_bytes{device!="lo"}
+
+GRAFANA:
+- kubectl port-forward svc/grafana 3000:80
+- user: admin
+- password: sifra123
